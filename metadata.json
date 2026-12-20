@@ -1,0 +1,6 @@
+{
+  "name": "AURELLE",
+  "description": "The Art of Being Timeless — An exclusive fine-jewellery house celebrating artistic craftsmanship, rare diamonds, and modern luxury.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

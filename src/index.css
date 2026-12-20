@@ -1,0 +1,495 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pearl: #FAF8F5;
+  --color-ivory: #F2EDE5;
+  --color-lavender: #E9E0F1;
+  --color-gold: #C6A46A;
+  --color-gold-deep: #9E7D46;
+  --color-plum: #30203C;
+  --color-plum-soft: #433053;
+  --color-charcoal: #242124;
+  --color-stone-muted: #665E64;
+
+  /* Heritage-inspired supporting tones (used selectively for treasure boxes & jewellery presentation) */
+  --color-gold-antique: #B58A45;
+  --color-burgundy: #4A1528;
+  --color-walnut: #38251B;
+  --color-champagne-warm: #D6B77A;
+  --color-ivory-soft: #F8F3EA;
+  --color-velvet-maroon: #641E35;
+  --color-midnight-velvet: #0B1936;
+  --color-sapphire-sheen: #162E5C;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F5;
+    color: #242124;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FAF8F5;
+    color: #242124;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #B58A45;
+    outline-offset: 3px;
+  }
+}
+
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.aurelle-custom-cursor,
+  body.aurelle-custom-cursor a,
+  body.aurelle-custom-cursor button,
+  body.aurelle-custom-cursor [role="button"] {
+    cursor: none;
+  }
+}
+
+@keyframes subtleShimmer {
+  0% {
+    transform: translate3d(-35%, -20%, 0) rotate(12deg);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(35%, 20%, 0) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+.hero-light-drift {
+  animation: subtleShimmer 14s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.ambient-float {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+@keyframes diamondGlintPulse {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.35) rotate(0deg);
+  }
+  42% {
+    opacity: 0;
+    transform: scale(0.35) rotate(0deg);
+  }
+  52% {
+    opacity: 0.92;
+    transform: scale(1) rotate(18deg);
+  }
+  62% {
+    opacity: 0;
+    transform: scale(0.3) rotate(36deg);
+  }
+}
+
+.diamond-glint {
+  animation: diamondGlintPulse 7.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(250, 248, 245, 0.65));
+}
+
+.editorial-btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.editorial-btn-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(214, 183, 122, 0.34) 48%,
+    rgba(248, 243, 234, 0.16) 53%,
+    transparent 82%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.editorial-btn-sheen:hover::before {
+  transform: translateX(110%);
+}
+
+/* Silk curtain textures & cinematic brand intro sweeps */
+.silk-curtain-left {
+  background-color: #FAF8F5;
+  background-image:
+    radial-gradient(ellipse 90% 65% at 100% 42%, rgba(233, 224, 241, 0.56) 0%, rgba(233, 224, 241, 0.14) 55%, transparent 85%),
+    radial-gradient(ellipse 70% 55% at 18% 82%, rgba(242, 237, 229, 0.85) 0%, transparent 72%),
+    linear-gradient(
+      90deg,
+      rgba(242, 237, 229, 0.72) 0%,
+      rgba(250, 248, 245, 0.96) 24%,
+      rgba(233, 224, 241, 0.28) 48%,
+      rgba(255, 255, 255, 0.68) 68%,
+      rgba(250, 248, 245, 0.98) 90%,
+      #FAF8F5 100%
+    );
+}
+
+.silk-curtain-right {
+  background-color: #FAF8F5;
+  background-image:
+    radial-gradient(ellipse 90% 65% at 0% 42%, rgba(233, 224, 241, 0.56) 0%, rgba(233, 224, 241, 0.14) 55%, transparent 85%),
+    radial-gradient(ellipse 70% 55% at 82% 82%, rgba(242, 237, 229, 0.85) 0%, transparent 72%),
+    linear-gradient(
+      -90deg,
+      rgba(242, 237, 229, 0.72) 0%,
+      rgba(250, 248, 245, 0.96) 24%,
+      rgba(233, 224, 241, 0.28) 48%,
+      rgba(255, 255, 255, 0.68) 68%,
+      rgba(250, 248, 245, 0.98) 90%,
+      #FAF8F5 100%
+    );
+}
+
+.silk-weave-overlay {
+  background-image:
+    repeating-linear-gradient(
+      118deg,
+      rgba(48, 32, 60, 0.012) 0px,
+      rgba(48, 32, 60, 0.012) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      -62deg,
+      rgba(198, 164, 106, 0.014) 0px,
+      rgba(198, 164, 106, 0.014) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+}
+
+.silk-veil-sheen-left {
+  background: linear-gradient(
+    90deg,
+    rgba(233, 224, 241, 0.86) 0%,
+    rgba(242, 237, 229, 0.72) 64%,
+    rgba(250, 248, 245, 0.6) 92%,
+    rgba(198, 164, 106, 0.28) 100%
+  );
+}
+
+.silk-veil-sheen-right {
+  background: linear-gradient(
+    -90deg,
+    rgba(233, 224, 241, 0.86) 0%,
+    rgba(242, 237, 229, 0.72) 64%,
+    rgba(250, 248, 245, 0.6) 92%,
+    rgba(198, 164, 106, 0.28) 100%
+  );
+}
+
+@keyframes aurelleGoldTextSweep {
+  0% {
+    background-position: 135% 50%;
+    opacity: 0;
+  }
+  16% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    background-position: -35% 50%;
+    opacity: 0;
+  }
+}
+
+.aurelle-wordmark-sweep {
+  background-image: linear-gradient(
+    108deg,
+    transparent 34%,
+    rgba(158, 125, 70, 0.88) 44%,
+    rgba(224, 193, 134, 0.98) 50%,
+    rgba(158, 125, 70, 0.9) 56%,
+    transparent 66%
+  );
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: aurelleGoldTextSweep 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+}
+
+/* Heritage Treasure Box & Midnight Royal Blue Velvet Presentation */
+.midnight-velvet-stage {
+  background-color: #0B1936;
+  background-image:
+    radial-gradient(ellipse 72% 62% at 50% 42%, rgba(22, 46, 92, 0.72) 0%, rgba(11, 25, 54, 0.92) 56%, rgba(11, 25, 54, 1) 100%),
+    repeating-linear-gradient(
+      115deg,
+      rgba(214, 183, 122, 0.025) 0px,
+      rgba(214, 183, 122, 0.025) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+}
+
+.heritage-ornament-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(181, 138, 69, 0.14) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.chest-3d-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+}
+
+.chest-3d-preserve {
+  transform-style: preserve-3d;
+}
+
+@keyframes heritageGoldSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.72;
+  }
+  72% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.heritage-gold-sweep {
+  animation: heritageGoldSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Enhanced organic floating animations strictly for homepage jewellery photographs */
+@property --float-amp {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.golden-heirloom-contrast {
+  filter: brightness(0.96) contrast(1.25) saturate(1.42);
+}
+
+.home-float-host,
+.home-float-card,
+.group {
+  --float-amp: 1;
+  transition: --float-amp 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-float-hover {
+  will-change: transform;
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* On hover: smoothly damp floating amplitude (~18%), raise visual elevation, and preserve clicks */
+.group:hover,
+.home-float-host:hover {
+  --float-amp: 0.18;
+}
+
+.group:hover .home-float-hover,
+.home-float-host:hover .home-float-hover {
+  transform: translate3d(0, -7px, 0) scale(1.018);
+}
+
+/* Distinct organic trajectories (24–30px vertical, 6–9px horizontal, 0.4–0.75deg tilt, 6–10s infinite alternate) */
+@keyframes aurelleFloatHero {
+  0% {
+    transform: translate3d(calc(var(--float-amp) * -3px), calc(var(--float-amp) * -12px), 0)
+      rotate(calc(var(--float-amp) * -0.4deg)) scale(1);
+  }
+  100% {
+    transform: translate3d(calc(var(--float-amp) * 3px), calc(var(--float-amp) * 12px), 0)
+      rotate(calc(var(--float-amp) * 0.4deg)) scale(1.007);
+  }
+}
+
+@keyframes aurelleFloatVertical {
+  0% {
+    transform: translate3d(calc(var(--float-amp) * -3.5px), calc(var(--float-amp) * -13px), 0)
+      rotate(calc(var(--float-amp) * -0.5deg)) scale(1.006);
+  }
+  100% {
+    transform: translate3d(calc(var(--float-amp) * 3.5px), calc(var(--float-amp) * 13px), 0)
+      rotate(calc(var(--float-amp) * 0.5deg)) scale(0.996);
+  }
+}
+
+@keyframes aurelleFloatDrift {
+  0% {
+    transform: translate3d(calc(var(--float-amp) * 4.5px), calc(var(--float-amp) * 15px), 0)
+      rotate(calc(var(--float-amp) * 0.7deg)) scale(0.995);
+  }
+  100% {
+    transform: translate3d(calc(var(--float-amp) * -4.5px), calc(var(--float-amp) * -15px), 0)
+      rotate(calc(var(--float-amp) * -0.7deg)) scale(1.009);
+  }
+}
+
+@keyframes aurelleFloatSway {
+  0% {
+    transform: translate3d(calc(var(--float-amp) * -4.5px), calc(var(--float-amp) * -13.5px), 0)
+      rotate(calc(var(--float-amp) * 0.75deg)) scale(1.007);
+  }
+  100% {
+    transform: translate3d(calc(var(--float-amp) * 4.5px), calc(var(--float-amp) * 13.5px), 0)
+      rotate(calc(var(--float-amp) * -0.75deg)) scale(0.995);
+  }
+}
+
+@keyframes aurelleFloatBreath {
+  0% {
+    transform: translate3d(calc(var(--float-amp) * -3px), calc(var(--float-amp) * -14.5px), 0)
+      rotate(calc(var(--float-amp) * -0.45deg)) scale(1.007);
+  }
+  100% {
+    transform: translate3d(calc(var(--float-amp) * 3px), calc(var(--float-amp) * 14.5px), 0)
+      rotate(calc(var(--float-amp) * 0.45deg)) scale(0.995);
+  }
+}
+
+@keyframes aurelleFloatVelvet {
+  0% {
+    transform: translate3d(calc(var(--float-amp) * 4px), calc(var(--float-amp) * -12.5px), 0)
+      rotate(calc(var(--float-amp) * 0.5deg)) scale(1.006);
+  }
+  100% {
+    transform: translate3d(calc(var(--float-amp) * -4px), calc(var(--float-amp) * 12.5px), 0)
+      rotate(calc(var(--float-amp) * -0.5deg)) scale(0.996);
+  }
+}
+
+.home-float-hero {
+  animation: aurelleFloatHero 9.6s ease-in-out -1.2s infinite alternate;
+  will-change: transform;
+}
+
+.home-float-1 {
+  animation: aurelleFloatVertical 6.8s ease-in-out -0.6s infinite alternate;
+  will-change: transform;
+}
+
+.home-float-2 {
+  animation: aurelleFloatDrift 8.2s ease-in-out -2.4s infinite alternate;
+  will-change: transform;
+}
+
+.home-float-3 {
+  animation: aurelleFloatSway 6.2s ease-in-out -3.5s infinite alternate;
+  will-change: transform;
+}
+
+.home-float-4 {
+  animation: aurelleFloatBreath 7.6s ease-in-out -1.7s infinite alternate;
+  will-change: transform;
+}
+
+.home-float-5 {
+  animation: aurelleFloatVelvet 9.1s ease-in-out -4.2s infinite alternate;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .home-float-host,
+  .home-float-card,
+  .group {
+    --float-amp: 0.48;
+  }
+  .group:hover,
+  .home-float-host:hover {
+    --float-amp: 0.14;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-light-drift,
+  .ambient-float,
+  .diamond-glint,
+  .heritage-gold-sweep {
+    animation: none;
+    opacity: 0;
+  }
+  .aurelle-wordmark-sweep {
+    animation: none;
+    opacity: 0;
+  }
+  .home-float-hero,
+  .home-float-1,
+  .home-float-2,
+  .home-float-3,
+  .home-float-4,
+  .home-float-5,
+  .home-float-hover {
+    animation: none;
+    transform: none;
+    filter: none;
+  }
+}
